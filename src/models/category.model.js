@@ -21,11 +21,6 @@ const categorySchema = new Schema(
       trim: true,
       default: "",
     },
-    illustration: {
-      type: String,
-      required: [true, "La ilustración de la categoría es obligatoria"],
-      trim: true,
-    },
     isActive: {
       type: Boolean,
       default: true,
