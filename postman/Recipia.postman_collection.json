@@ -65,6 +65,36 @@
 					"response": []
 				},
 				{
+					"name": "Registro nuevo usuario (no cumple clave)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"Jon\",\n  \"email\": \"jon@ejemplo.com\",\n  \"password\": \"secreta1\",\n  \"passwordRepeat\": \"secreta1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Registro intentando ser admin → se ignora el rol",
 					"request": {
 						"method": "POST",
@@ -428,6 +458,32 @@
 					"response": []
 				},
 				{
+					"name": "Listar recetas por parte del nombre (albóndigas)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/recipe?name=albóndigas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"recipe"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "albóndigas"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Modificar receta albóndigas (ingredientes)",
 					"request": {
 						"method": "PATCH",
@@ -482,6 +538,32 @@
 								"api",
 								"recipe",
 								"{{recipeIdAlbondigas}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar recetas por parte del nombre (tortilla)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/recipe?name=tortilla",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"recipe"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "tortilla"
+								}
 							]
 						}
 					},
@@ -588,6 +670,37 @@
 								"{{recipeIdTarta}}",
 								"review",
 								"6b0af5c3032f67abf50260ab"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crear reseña ensalada pasta (pública)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"Me encanta esta ensalada de pasta.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/recipe/{{recipeIdEnsalada}}/review",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"recipe",
+								"{{recipeIdEnsalada}}",
+								"review"
 							]
 						}
 					},
