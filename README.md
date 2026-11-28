@@ -6,19 +6,6 @@ Proyecto realizado por **Carmen Asensio**.
 
 ## Descripción y alcance
 
-Recipia es una aplicación web para gestionar y consultar recetas de
-cocina, organizar sus ingredientes y generar listas de la compra a
-partir de diferentes recetas.
-
-El objetivo es disponer de una aplicación que permita almacenar recetas,
-clasificarlas por categorías, controlar quién puede consultarlas y
-facilitar la preparación de comidas mediante listas de la compra con
-cantidades adaptadas al número de comensales.
-
-El proyecto se desarrollará inicialmente como un backend que
-proporcionará una API REST para gestionar toda la información de la
-aplicación.
-
 **Recipia** centraliza la gestión de recetas y sus pasos de elaboración, clasifica los ingredientes por secciones de supermercado estandarizadas (`INGREDIENT_SECTIONS`) y aplica control de visibilidad granular (`public`, `friends` mediante usuarios autorizados y `private` para administradores).
 
 El sistema se ejecuta bajo el prefijo `/api` e integra autenticación mediante JWT (cabecera `Authorization: Bearer` o cookie `httpOnly`), consulta de categorías, CRUD y filtros de recetas (por nombre y por categoría, ordenadas alfabéticamente por nombre), reseñas de usuarios autenticados con acceso y eliminación de reseñas por administradores.
