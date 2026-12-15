@@ -15,6 +15,7 @@ import { CategoryModel } from "../models/category.model.js";
 // --- Campos modificables de una receta
 const editableFields = [
   "name",
+  "image",
   "description",
   "origin",
   "url",
