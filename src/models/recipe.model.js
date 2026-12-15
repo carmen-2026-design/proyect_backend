@@ -10,6 +10,24 @@ const ingredientSchema = new Schema(
       required: [true, "El nombre del ingrediente es obligatorio"],
       trim: true,
     },
+    image: {
+      type: String,
+      trim: true,
+      default: "",
+      validate: {
+        validator: (value) => {
+          if (!value) return true;
+
+          try {
+            const url = new URL(value);
+            return ["http:", "https:"].includes(url.protocol);
+          } catch {
+            return false;
+          }
+        },
+        message: "La URL de la imagen no es válida",
+      },
+    },
     quantity: {
       type: Number,
       required: [true, "La cantidad es obligatoria"],
